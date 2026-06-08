@@ -1,0 +1,15 @@
+{
+  "name": "backend_class",
+  "version": "1.0.0",
+  "description": "node js backend class",
+  "license": "ISC",
+  "author": "jasmine",
+  "main": "index.js",
+  "type":"module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
