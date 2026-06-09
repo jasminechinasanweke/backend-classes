@@ -1,28 +1,18 @@
-import express from "express";
-import { engine } from "express-handlebars";
-import router from "./routes/index.js";
-
+import express, { Router } from "express";
+import useRoutes  from "./routes/user.routes.js"
+ 
 const app = express();
-
-app.engine(
-    "handlebars",
-    engine({
-        defaultLayout: "main",
-        helpers: {
-            eq: (a, b) => a === b,
-        },
-    })
-);
-
-app.set("view engine", "handlebars");
-
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
-
-app.use("/", router);
 
 const PORT = 3000;
 
+
+//middleware
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+// Router
+app.user("/api/user,userRoutes")
+
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log("Server running on port 3000");
 });
