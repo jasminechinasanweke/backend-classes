@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import express from "express";
 import useRoutes  from "./routes/user.routes.js"
  
 const app = express();
@@ -11,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // Router
-app.user("/api/user,userRoutes")
+app.use("/api/users",useRoutes);
 
 app.listen(PORT, () => {
     console.log("Server running on port 3000");
